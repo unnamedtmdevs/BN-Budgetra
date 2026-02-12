@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct BN_BudgetraApp: App {
+    @StateObject private var dataService = DataService.shared
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if dataService.hasCompletedOnboarding {
+                MainTabView()
+            } else {
+                OnboardingView()
+            }
         }
     }
 }
